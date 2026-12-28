@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polysight: prediction market on BNB Chain</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf5;--fg:#191607;--mut:#625c45;--line:#ddd6bd;--box:#f2eeda;--gold:#f0b90b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100e05;--fg:#f3efe0;--mut:#aca589;--line:#37311a;--box:#1c190b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#100e05;--fg:#f3efe0;--mut:#aca589;--line:#37311a;--box:#1c190b;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Sora,system-ui,sans-serif}
+main,header,footer{max-width:720px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+a{color:inherit}
+.logo{display:flex;gap:8px;align-items:center;font-weight:700}
+h1{font-size:clamp(2.2rem,9vw,3.8rem);line-height:1.08;margin:32px 0 16px}
+h2{margin:56px 0 12px;font-size:1.5rem}
+p{color:var(--mut)}
+.btn{display:inline-block;background:var(--gold);color:#191607;padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
+.market{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:28px}
+input{width:100%;accent-color:var(--gold)}
+.sides{display:flex;gap:10px;margin:12px 0}
+.sides button{flex:1;padding:12px;font:600 1rem Sora,sans-serif;border:2px solid var(--line);border-radius:8px;background:none;color:var(--fg);cursor:pointer}
+.sides button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#191607}
+li{margin-bottom:10px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+footer{padding-top:40px;padding-bottom:40px;font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+<span class="logo"><svg width="28" height="28" viewBox="0 0 32 32" fill="#f0b90b" aria-hidden="true"><path d="M3 24l10-9h7l7-9-4-1 9-4-1 10-3-3-9 13H3zM3 26h16l10-11v11l-10 5H3z"/></svg>Polysight</span>
+<a href="#faq">FAQ</a>
+</header>
+<main>
+<h1>Trade what you believe.</h1>
+<p>A decentralized prediction market on BNB Chain. Forecast real-world events, with every trade settled onchain. Launching soon.</p>
+<a class="btn" href="https://x.com/Poly_sight" target="_blank" rel="noopener">Follow on X</a>
+<a class="btn" href="whitepaper.html">Read the whitepaper</a>
+
+<section class="market" aria-label="Example market">
+<strong>Example: will it rain in Lagos tomorrow?</strong>
+<p>Demo only. No real funds or live prices.</p>
+<div class="sides"><button id="y" aria-pressed="true">Yes</button><button id="n" aria-pressed="false">No</button></div>
+<label for="p">Chance of Yes: <b id="pv"></b></label><input id="p" type="range" min="5" max="95" value="40">
+<label for="s">Your stake: <b id="sv"></b></label><input id="s" type="range" min="5" max="500" step="5" value="40">
+<p id="out" aria-live="polite"></p>
+</section>
+
+<h2>How it works</h2>
+<ol>
+<li>Pick a market with a clear deadline and a named source.</li>
+<li>Buy Yes or No shares with USDT. The price reflects the market's view of the odds.</li>
+<li>Sell before the market closes, or hold to the result.</li>
+<li>Winning shares redeem for 1 USDT each, before fees.</li>
+</ol>
+
+<h2>Built on BNB Chain</h2>
+<p>BNB Smart Chain makes a block about every 0.45 seconds and keeps gas costs low. Your wallet keeps control of your funds.</p>
+
+<h2>Fair resolution</h2>
+<p>Outcomes are proposed with evidence and a bond. Anyone can challenge during a dispute window before payouts open.</p>
+
+<h2>Roadmap</h2>
+<ol><li>Build</li><li>Public testnet</li><li>Security audit</li><li>Mainnet beta with trade caps</li><li>More categories and an API</li></ol>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Is Polysight live?</summary><p>Not yet. Follow @Poly_sight for launch news.</p></details>
+<details><summary>Is there a token?</summary><p>No token has been announced. Don't buy anything claiming to be one.</p></details>
+<details><summary>Can I lose money?</summary><p>Yes. A losing share is worth nothing, so you can lose your whole stake.</p></details>
+<details><summary>Is it available everywhere?</summary><p>No. Many countries restrict prediction markets. Check your local law.</p></details>
+</main>
+<footer>Pre-launch information; features may change. Not financial or investment advice.</footer>
+<script>
+let yes=true;const $=id=>document.getElementById(id);
+function draw(){const p=+$('p').value,s=+$('s').value,price=(yes?p:100-p)/100,shares=s/price;
+$('pv').textContent=p+'%';$('sv').textContent=s+' USDT';
+$('out').textContent=`You get ${shares.toFixed(1)} ${yes?'Yes':'No'} shares at ${price.toFixed(2)}. If right, they pay ${shares.toFixed(2)} USDT before fees. If wrong, you lose ${s} USDT.`;
+$('y').setAttribute('aria-pressed',yes);$('n').setAttribute('aria-pressed',!yes)}
+$('y').onclick=()=>{yes=true;draw()};$('n').onclick=()=>{yes=false;draw()};$('p').oninput=$('s').oninput=draw;draw();
+</script>
+</body>
+</html>

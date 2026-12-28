@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polysight Whitepaper</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf5;--fg:#191607;--mut:#625c45;--line:#ddd6bd;--box:#f2eeda;--gold:#f0b90b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#100e05;--fg:#f3efe0;--mut:#aca589;--line:#37311a;--box:#1c190b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#100e05;--fg:#f3efe0;--mut:#aca589;--line:#37311a;--box:#1c190b;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Sora,system-ui,sans-serif}
+main,header,footer{max-width:720px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+a{color:inherit}
+.logo{display:flex;gap:8px;align-items:center;font-weight:700}
+h1{font-size:clamp(2.2rem,9vw,3.8rem);line-height:1.08;margin:32px 0 16px}
+h2{margin:56px 0 12px;font-size:1.5rem}
+p{color:var(--mut)}
+.btn{display:inline-block;background:var(--gold);color:#191607;padding:12px 18px;border-radius:8px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
+.market{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:28px}
+input{width:100%;accent-color:var(--gold)}
+.sides{display:flex;gap:10px;margin:12px 0}
+.sides button{flex:1;padding:12px;font:600 1rem Sora,sans-serif;border:2px solid var(--line);border-radius:8px;background:none;color:var(--fg);cursor:pointer}
+.sides button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#191607}
+li{margin-bottom:10px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+footer{padding-top:40px;padding-bottom:40px;font-size:.85rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%}td{border-bottom:1px solid var(--line);padding:8px 4px}
+</style>
+</head>
+<body>
+<header><a href="index.html">Back to Polysight</a></header>
+<main>
+<h1>Polysight Whitepaper</h1>
+<p>Draft v0.1, December 2026. Pre-launch: features described here are proposed and may change.</p>
+<h2>Summary</h2>
+<p>Polysight is a decentralized prediction market on BNB Chain. Users trade on the outcomes of real-world events. Prices show what the market currently thinks is likely, positions are recorded onchain, and smart contracts pay out once an outcome is confirmed. Polysight is not yet live.</p>
+<h2>The problem</h2>
+<ul><li><b>Opinions are cheap.</b> Polls and social feeds rarely make anyone pay for being wrong.</li><li><b>Custody risk.</b> Centralized betting platforms hold user funds and control settlement.</li><li><b>Friction.</b> High fees and slow confirmation make small trades impractical.</li><li><b>Unclear resolution.</b> Vague market rules lead to disputes.</li></ul>
+<h2>How it works</h2>
+<p>Each market asks a question with a clear deadline and a named source of truth. It issues YES and NO shares priced between 0 and 1 USDT.</p>
+<p>Example: you buy 100 YES shares at 0.40 USDT, costing 40 USDT. If the answer is YES, they redeem for 100 USDT, before fees. If NO, they are worth nothing. You can also sell before the market closes, at the current price.</p>
+<p>One YES plus one NO share is always backed by 1 USDT locked in the contract, so winners can be paid in full.</p>
+<h2>Why BNB Chain</h2>
+<p>BNB Smart Chain produces blocks about every 0.45 seconds, with fast finality in about 0.65 seconds under normal conditions (<a href="https://www.bnbchain.org/en/blog/what-sub-second-finality-means-for-bsc-settlement">BNB Chain, August 2026</a>). Gas costs are low, and it works with standard EVM wallets and tooling.</p>
+<h2>Architecture</h2>
+<ul><li><b>Trading:</b> an order book matched offchain for speed, with every trade settled onchain.</li><li><b>Outcome tokens:</b> YES and NO shares issued by smart contracts, to be audited before launch.</li><li><b>Collateral:</b> USDT on BNB Smart Chain.</li><li><b>Custody:</b> users keep control of funds through their own wallets.</li></ul>
+<h2>Resolution and disputes</h2>
+<ol><li>The market closes at its stated time.</li><li>An outcome is proposed with a bond and evidence from the named source.</li><li>A challenge window opens. Anyone can dispute by posting a matching bond.</li><li>Disputes go to an independent oracle or arbitration process. The losing side forfeits its bond.</li><li>Winning shares become redeemable.</li></ol>
+<p>Ambiguous or cancelled events resolve under rules published with each market before trading opens.</p>
+<h2>Fees</h2>
+<p>Polysight aims to charge a small fee on trades to fund operations, liquidity incentives and security. The rate will be published before launch.</p>
+<h2>Token</h2>
+<p>No Polysight token is announced. Trading uses USDT. Treat any token claiming to be Polysight as unaffiliated.</p>
+<h2>Roadmap</h2>
+<table><tr><td>1. Build</td><td>Contracts, interface, resolution rules</td></tr><tr><td>2. Testnet</td><td>Public testing and bug reports</td></tr><tr><td>3. Audit</td><td>Independent security review and fixes</td></tr><tr><td>4. Mainnet beta</td><td>Limited markets and trade caps</td></tr><tr><td>5. Expansion</td><td>More categories, API, community-proposed markets</td></tr></table>
+<h2>Market integrity</h2>
+<p>Polysight plans not to list markets on violence, death or harm to people. Insiders able to influence an outcome may not trade it.</p>
+<h2>Risks</h2>
+<p>Users can lose their entire stake. Other risks include smart contract bugs, wrong or disputed resolutions, thin liquidity, stablecoin failure and changing laws.</p>
+<h2>Legal</h2>
+<p>Many countries restrict prediction markets or treat them as gambling. Polysight will restrict access where required, and users are responsible for following local law. This document is not an offer of securities or financial, legal or investment advice.</p>
+</main>
+<footer>Polysight</footer>
+</body>
+</html>
